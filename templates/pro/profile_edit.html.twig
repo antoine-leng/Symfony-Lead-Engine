@@ -1,0 +1,170 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil - {{ professional.companyName }}{% endblock %}
+
+{% block body %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="mb-8">
+        <a href="{{ path('app_pro_profile') }}" class="text-blue-600 hover:text-blue-800">
+            <i class="fas fa-arrow-left mr-2"></i>Retour au profil
+        </a>
+        <h1 class="text-3xl font-bold mt-4 mb-2">Modifier mon profil</h1>
+        <p class="text-gray-600">{{ professional.companyName }}</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        {{ form_start(form) }}
+
+            {# Informations générales #}
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4 pb-2 border-b">
+                    <i class="fas fa-building text-blue-600 mr-2"></i>
+                    Informations générales
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        {{ form_label(form.companyName, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        {{ form_widget(form.companyName) }}
+                        {{ form_errors(form.companyName) }}
+                    </div>
+
+                    <div>
+                        {{ form_label(form.siret, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        {{ form_widget(form.siret) }}
+                        {{ form_errors(form.siret) }}
+                        <p class="text-sm text-gray-500 mt-1">Optionnel</p>
+                    </div>
+
+                    <div>
+                        {{ form_label(form.description, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        {{ form_widget(form.description) }}
+                        {{ form_errors(form.description) }}
+                        <p class="text-sm text-gray-500 mt-1">
+                            Présentez votre entreprise et vos services pour rassurer les clients
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {# Spécialités #}
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4 pb-2 border-b">
+                    <i class="fas fa-tools text-blue-600 mr-2"></i>
+                    Spécialités
+                </h2>
+
+                <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-4">
+                    <p class="text-sm text-gray-700">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        <strong>Important :</strong> Vous ne verrez dans la marketplace que les leads correspondant aux spécialités sélectionnées.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-3">
+                    {% for choice in form.specialties %}
+                        <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                            {{ form_widget(choice) }}
+                            <span class="ml-3 font-medium">{{ choice.vars.label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {{ form_errors(form.specialties) }}
+            </div>
+
+            {# Localisation #}
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4 pb-2 border-b">
+                    <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                    Localisation
+                </h2>
+
+                <div class="space-y-4">
+                    <div>
+                        {{ form_label(form.address, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        {{ form_widget(form.address) }}
+                        {{ form_errors(form.address) }}
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            {{ form_label(form.zipCode, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                            {{ form_widget(form.zipCode) }}
+                            {{ form_errors(form.zipCode) }}
+                        </div>
+
+                        <div>
+                            {{ form_label(form.city, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                            {{ form_widget(form.city) }}
+                            {{ form_errors(form.city) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# Zones d'intervention #}
+            <div class="mb-8">
+                <h2 class="text-xl font-bold mb-4 pb-2 border-b">
+                    <i class="fas fa-map text-blue-600 mr-2"></i>
+                    Zones d'intervention
+                </h2>
+
+                <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-4">
+                    <p class="text-sm text-gray-700 mb-2">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        <strong>Crucial pour votre activité !</strong>
+                    </p>
+                    <ul class="text-sm text-gray-700 space-y-1 ml-6 list-disc">
+                        <li>Vous ne verrez que les leads dans vos zones d'intervention</li>
+                        <li>Plus vous ajoutez de zones, plus vous aurez de leads disponibles</li>
+                        <li>Pensez à inclure les départements voisins</li>
+                    </ul>
+                </div>
+
+                <div>
+                    {{ form_label(form.serviceZipCodesString, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(form.serviceZipCodesString) }}
+                    {{ form_errors(form.serviceZipCodesString) }}
+                    {{ form_help(form.serviceZipCodesString) }}
+                </div>
+
+                <div class="mt-3 bg-blue-50 p-4 rounded-lg">
+                    <p class="text-sm font-semibold text-blue-800 mb-2">
+                        <i class="fas fa-lightbulb mr-2"></i>Exemples de zones
+                    </p>
+                    <div class="text-sm text-gray-700 space-y-1">
+                        <p><strong>Paris et petite couronne :</strong> 75001, 75002, ..., 92100, 93200, 94300</p>
+                        <p><strong>Lyon et agglo :</strong> 69001, 69002, ..., 69100, 69500</p>
+                        <p><strong>Département entier :</strong> 75001, 75002, 75003... (tous les codes du 75)</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Boutons #}
+            <div class="flex gap-4 pt-6 border-t">
+                <button type="submit" 
+                        class="flex-1 bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold text-lg">
+                    <i class="fas fa-save mr-2"></i>Enregistrer les modifications
+                </button>
+                <a href="{{ path('app_pro_profile') }}" 
+                   class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 font-semibold text-lg text-center">
+                    Annuler
+                </a>
+            </div>
+
+        {{ form_end(form) }}
+    </div>
+
+    {# Aide supplémentaire #}
+    <div class="mt-6 bg-green-50 border border-green-200 p-6 rounded-lg">
+        <h3 class="font-bold text-lg mb-3 text-green-800">
+            <i class="fas fa-question-circle mr-2"></i>Besoin d'aide ?
+        </h3>
+        <div class="text-sm text-gray-700 space-y-2">
+            <p><strong>Comment ajouter mes zones ?</strong></p>
+            <p>Listez simplement tous les codes postaux où vous êtes prêt à intervenir, séparés par des virgules.</p>
+            <p class="mt-3"><strong>Astuce :</strong> Utilisez un outil en ligne pour trouver rapidement tous les codes postaux d'une ville ou d'un département.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

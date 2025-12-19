@@ -1,0 +1,182 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="max-w-2xl mx-auto px-4 py-16">
+    <div class="bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold mb-6 text-center">Inscription</h1>
+
+        {{ form_start(registrationForm) }}
+            {# Type d'utilisateur #}
+            <div class="mb-6 p-4 bg-blue-50 rounded-lg">
+                {{ form_label(registrationForm.userType, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-3'}}) }}
+                <div class="space-y-2">
+                    {% for choice in registrationForm.userType %}
+                        <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-blue-100 transition">
+                            {{ form_widget(choice) }}
+                            <span class="ml-3">{{ choice.vars.label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {{ form_errors(registrationForm.userType) }}
+            </div>
+
+            {# Informations communes #}
+            <div class="mb-4">
+                {{ form_label(registrationForm.name, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(registrationForm.name) }}
+                {{ form_errors(registrationForm.name) }}
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(registrationForm.email, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(registrationForm.email) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(registrationForm.phone, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(registrationForm.phone) }}
+                {{ form_errors(registrationForm.phone) }}
+            </div>
+
+            <div class="mb-4">
+                {{ form_label(registrationForm.plainPassword, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(registrationForm.plainPassword) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            {# Champs professionnels (masqués par défaut) #}
+            <div id="professional-fields" style="display: none;" class="border-t pt-6 mt-6">
+                <h2 class="text-xl font-bold mb-4 text-blue-600">
+                    <i class="fas fa-briefcase mr-2"></i>Informations professionnelles
+                </h2>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.companyName, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    <span class="text-red-500">*</span>
+                    {{ form_widget(registrationForm.companyName) }}
+                    {{ form_errors(registrationForm.companyName) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.siret, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(registrationForm.siret) }}
+                    {{ form_errors(registrationForm.siret) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.description, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(registrationForm.description) }}
+                    {{ form_errors(registrationForm.description) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.specialties, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    <span class="text-red-500">*</span>
+                    <div class="grid md:grid-cols-2 gap-2 mt-2">
+                        {% for choice in registrationForm.specialties %}
+                            <label class="flex items-center p-2 border rounded hover:bg-gray-50 cursor-pointer">
+                                {{ form_widget(choice) }}
+                                <span class="ml-2">{{ choice.vars.label }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(registrationForm.specialties) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.address, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(registrationForm.address) }}
+                    {{ form_errors(registrationForm.address) }}
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        {{ form_label(registrationForm.zipCode, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        <span class="text-red-500">*</span>
+                        {{ form_widget(registrationForm.zipCode) }}
+                        {{ form_errors(registrationForm.zipCode) }}
+                    </div>
+
+                    <div>
+                        {{ form_label(registrationForm.city, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                        <span class="text-red-500">*</span>
+                        {{ form_widget(registrationForm.city) }}
+                        {{ form_errors(registrationForm.city) }}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(registrationForm.serviceZipCodes, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(registrationForm.serviceZipCodes) }}
+                    {{ form_errors(registrationForm.serviceZipCodes) }}
+                    <p class="text-sm text-gray-500 mt-1">Si vide, seul votre code postal sera ajouté</p>
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-4">
+                    <p class="text-sm text-gray-700">
+                        <i class="fas fa-info-circle text-yellow-600 mr-2"></i>
+                        <strong>Champs obligatoires :</strong> Nom entreprise, Code postal, Ville, au moins une spécialité
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                {{ form_widget(registrationForm.agreeTerms) }}
+                {{ form_label(registrationForm.agreeTerms) }}
+                {{ form_errors(registrationForm.agreeTerms) }}
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold text-lg">
+                <i class="fas fa-user-plus mr-2"></i>S'inscrire
+            </button>
+        {{ form_end(registrationForm) }}
+
+        <div class="mt-6 text-center">
+            <p class="text-gray-600">Déjà inscrit ? 
+                <a href="{{ path('app_login') }}" class="text-blue-600 hover:text-blue-800 font-semibold">Connectez-vous</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+    // Gérer l'affichage des champs professionnels
+    document.addEventListener('DOMContentLoaded', function() {
+        const userTypeRadios = document.querySelectorAll('input[name="registration_form[userType]"]');
+        const professionalFields = document.getElementById('professional-fields');
+        const proInputs = document.querySelectorAll('.pro-field');
+
+        function toggleProfessionalFields() {
+            const selectedType = document.querySelector('input[name="registration_form[userType]"]:checked').value;
+            
+            if (selectedType === 'pro') {
+                professionalFields.style.display = 'block';
+                // Rendre les champs obligatoires
+                document.querySelector('input[name="registration_form[companyName]"]').required = true;
+                document.querySelector('input[name="registration_form[zipCode]"]').required = true;
+                document.querySelector('input[name="registration_form[city]"]').required = true;
+            } else {
+                professionalFields.style.display = 'none';
+                // Retirer l'obligation
+                proInputs.forEach(input => {
+                    if (input.tagName === 'INPUT' || input.tagName === 'TEXTAREA') {
+                        input.required = false;
+                    }
+                });
+            }
+        }
+
+        userTypeRadios.forEach(radio => {
+            radio.addEventListener('change', toggleProfessionalFields);
+        });
+
+        // Initialiser l'affichage au chargement de la page
+        toggleProfessionalFields();
+    });
+</script>
+{% endblock %}

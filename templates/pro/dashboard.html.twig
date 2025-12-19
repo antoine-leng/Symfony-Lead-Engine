@@ -1,0 +1,172 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard Pro{% endblock %}
+
+{% block body %}
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold mb-2">Dashboard Professionnel</h1>
+        <p class="text-gray-600">{{ professional.companyName }}</p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 mb-1">Crédits</p>
+                    <p class="text-3xl font-bold text-blue-600">{{ professional.credits }}</p>
+                </div>
+                <i class="fas fa-coins text-blue-600 text-4xl"></i>
+            </div>
+            <p class="text-xs text-gray-500 mt-2">1 lead = 25 crédits</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 mb-1">Leads achetés</p>
+                    <p class="text-3xl font-bold">{{ purchases|length }}</p>
+                </div>
+                <i class="fas fa-shopping-bag text-green-600 text-4xl"></i>
+            </div>
+            <a href="{{ path('app_pro_leads') }}" class="mt-4 text-green-600 hover:text-green-800 text-sm font-semibold inline-block">
+                Voir mes leads →
+            </a>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 mb-1">Note moyenne</p>
+                    <p class="text-3xl font-bold">{{ professional.averageRating }} / 5</p>
+                </div>
+                <i class="fas fa-star text-yellow-500 text-4xl"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-600 mb-1">Avis</p>
+                    <p class="text-3xl font-bold">{{ professional.reviewCount }}</p>
+                </div>
+                <i class="fas fa-comments text-purple-600 text-4xl"></i>
+            </div>
+        </div>
+    </div>
+
+    {# Actions rapides #}
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <a href="{{ path('app_pro_marketplace') }}" class="block bg-gradient-to-r from-blue-600 to-blue-700 text-white p-8 rounded-lg shadow-lg hover:shadow-xl transition">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-store text-5xl mr-4"></i>
+                <div>
+                    <h3 class="text-2xl font-bold mb-1">Marketplace</h3>
+                    <p class="text-blue-100">Parcourir les leads disponibles</p>
+                </div>
+            </div>
+            <p class="text-sm text-blue-100">Trouvez des leads correspondant à vos spécialités et achetez-les avec vos crédits</p>
+        </a>
+
+        <a href="{{ path('app_pro_leads') }}" class="block bg-gradient-to-r from-green-600 to-green-700 text-white p-8 rounded-lg shadow-lg hover:shadow-xl transition">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-shopping-bag text-5xl mr-4"></i>
+                <div>
+                    <h3 class="text-2xl font-bold mb-1">Mes Leads</h3>
+                    <p class="text-green-100">{{ purchases|length }} lead{{ purchases|length > 1 ? 's' : '' }} acheté{{ purchases|length > 1 ? 's' : '' }}</p>
+                </div>
+            </div>
+            <p class="text-sm text-green-100">Consultez les coordonnées complètes de vos leads achetés</p>
+        </a>
+    </div>
+
+    {# Derniers achats #}
+    <div class="bg-white rounded-lg shadow-lg p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold">Derniers Achats</h2>
+            {% if purchases|length > 5 %}
+                <a href="{{ path('app_pro_leads') }}" class="text-blue-600 hover:text-blue-800 font-semibold">
+                    Voir tous les leads →
+                </a>
+            {% endif %}
+        </div>
+
+        {% if purchases|length > 0 %}
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Date achat</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Type</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Localisation</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Client</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Coût</th>
+                            <th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y">
+                        {% for purchase in purchases|slice(0, 5) %}
+                            {% set lead = purchase.quoteRequest %}
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-4 py-4 text-sm">{{ purchase.purchasedAt|date('d/m/Y H:i') }}</td>
+                                <td class="px-4 py-4 text-sm font-semibold">{{ lead.specialty.name }}</td>
+                                <td class="px-4 py-4 text-sm">{{ lead.city }} ({{ lead.zipCode }})</td>
+                                <td class="px-4 py-4 text-sm">
+                                    <div>{{ lead.user.name }}</div>
+                                    <div class="text-gray-500 text-xs">{{ lead.user.phone }}</div>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <span class="text-blue-600 font-semibold">{{ purchase.creditsCost }}</span>
+                                </td>
+                                <td class="px-4 py-4 text-sm">
+                                    <a href="{{ path('app_pro_lead_show', {id: lead.id}) }}" 
+                                       class="text-blue-600 hover:text-blue-800 font-semibold">
+                                        <i class="fas fa-eye mr-1"></i>Détails
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-12">
+                <i class="fas fa-shopping-cart text-gray-400 text-5xl mb-4"></i>
+                <p class="text-gray-500 text-lg mb-3">Vous n'avez acheté aucun lead pour le moment</p>
+                <a href="{{ path('app_pro_marketplace') }}" 
+                   class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold">
+                    <i class="fas fa-store mr-2"></i>Parcourir la marketplace
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    {# Informations système #}
+    <div class="mt-8 bg-blue-50 border border-blue-200 p-6 rounded-lg">
+        <h3 class="font-bold text-lg mb-3">
+            <i class="fas fa-info-circle text-blue-600 mr-2"></i>Système de marketplace
+        </h3>
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+            <div>
+                <p class="mb-2"><strong>Vos spécialités :</strong></p>
+                <div class="flex flex-wrap gap-2">
+                    {% for specialty in professional.specialties %}
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">{{ specialty.name }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div>
+                <p class="mb-2"><strong>Zones d'intervention :</strong></p>
+                <div class="flex flex-wrap gap-2">
+                    {% for zipCode in professional.serviceZipCodes|slice(0, 5) %}
+                        <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">{{ zipCode }}</span>
+                    {% endfor %}
+                    {% if professional.serviceZipCodes|length > 5 %}
+                        <span class="text-xs text-gray-500">+{{ professional.serviceZipCodes|length - 5 }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

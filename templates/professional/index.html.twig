@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos professionnels{% endblock %}
+
+{% block body %}
+<div class="bg-blue-600 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl font-bold mb-4">Nos professionnels qualifiés</h1>
+        <p class="text-xl">Découvrez nos artisans certifiés partout en France</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-12">
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for professional in professionals %}
+            <div class="bg-white rounded-lg shadow-md hover:shadow-xl transition p-6">
+                <h3 class="text-xl font-bold mb-2">{{ professional.companyName }}</h3>
+                <p class="text-gray-600 mb-3">
+                    <i class="fas fa-map-marker-alt mr-1"></i>
+                    {{ professional.city }} ({{ professional.zipCode }})
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-4">
+                    {% for specialty in professional.specialties %}
+                        <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">
+                            {{ specialty.name }}
+                        </span>
+                    {% endfor %}
+                </div>
+
+                <div class="flex items-center mb-4">
+                    <div class="text-yellow-500 mr-2">
+                        {% for i in 1..5 %}
+                            <i class="fas fa-star{% if i > professional.averageRating %} opacity-30{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                    <span class="text-gray-700 font-semibold">{{ professional.averageRating }} / 5</span>
+                    <span class="text-gray-500 text-sm ml-2">({{ professional.reviewCount }} avis)</span>
+                </div>
+
+                {% if professional.description %}
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ professional.description }}</p>
+                {% endif %}
+
+                <a href="{{ path('app_professional_show', {id: professional.id}) }}" 
+                   class="block text-center bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                    Voir le profil
+                </a>
+            </div>
+        {% else %}
+            <div class="col-span-3 text-center py-12">
+                <p class="text-gray-500 text-lg">Aucun professionnel disponible pour le moment.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

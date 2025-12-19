@@ -1,0 +1,103 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ professional.companyName }}{% endblock %}
+
+{% block body %}
+<div class="max-w-5xl mx-auto px-4 py-12">
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">{{ professional.companyName }}</h1>
+                <p class="text-gray-600 text-lg mb-1">{{ professional.user.name }}</p>
+                <p class="text-gray-600">
+                    <i class="fas fa-map-marker-alt mr-1"></i>
+                    {{ professional.address }}, {{ professional.city }} ({{ professional.zipCode }})
+                </p>
+            </div>
+            
+            <a href="{{ path('app_quote_new') }}" 
+               class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold">
+                Demander un devis
+            </a>
+        </div>
+
+        <div class="border-t border-b py-4 mb-6">
+            <div class="flex items-center">
+                <div class="text-yellow-500 text-2xl mr-3">
+                    {% for i in 1..5 %}
+                        <i class="fas fa-star{% if i > professional.averageRating %} opacity-30{% endif %}"></i>
+                    {% endfor %}
+                </div>
+                <span class="text-2xl font-bold mr-2">{{ professional.averageRating }} / 5</span>
+                <span class="text-gray-600">({{ professional.reviewCount }} avis)</span>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">Spécialités</h2>
+            <div class="flex flex-wrap gap-2">
+                {% for specialty in professional.specialties %}
+                    <span class="bg-blue-100 text-blue-800 font-semibold px-4 py-2 rounded-lg">
+                        {{ specialty.name }}
+                    </span>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if professional.description %}
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold mb-3">Présentation</h2>
+                <p class="text-gray-700 leading-relaxed">{{ professional.description }}</p>
+            </div>
+        {% endif %}
+
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">Zones d'intervention</h2>
+            <div class="flex flex-wrap gap-2">
+                {% for zipCode in professional.serviceZipCodes %}
+                    <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded">{{ zipCode }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <h2 class="text-xl font-semibold mb-3">Contact</h2>
+            <p class="text-gray-700">
+                <i class="fas fa-phone mr-2"></i>{{ professional.user.phone }}
+            </p>
+            <p class="text-gray-700">
+                <i class="fas fa-envelope mr-2"></i>{{ professional.user.email }}
+            </p>
+        </div>
+    </div>
+
+    {% if professional.reviews|length > 0 %}
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-2xl font-bold mb-6">Avis clients</h2>
+            
+            <div class="space-y-6">
+                {% for review in professional.reviews %}
+                    <div class="border-b pb-6 last:border-b-0">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <div class="text-yellow-500 mb-1">
+                                    {% for i in 1..5 %}
+                                        <i class="fas fa-star{% if i > review.rating %} opacity-30{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="text-gray-600 text-sm">{{ review.createdAt|date('d/m/Y') }}</p>
+                            </div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">
+                                {{ review.quoteRequest.specialty.name }}
+                            </span>
+                        </div>
+                        {% if review.comment %}
+                            <p class="text-gray-700">{{ review.comment }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

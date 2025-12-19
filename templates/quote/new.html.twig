@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle demande de devis{% endblock %}
+
+{% block body %}
+<div class="max-w-3xl mx-auto px-4 py-16">
+    <div class="bg-white p-8 rounded-lg shadow-lg">
+        <h1 class="text-3xl font-bold mb-6 text-center">Demandez votre devis gratuit</h1>
+        <p class="text-gray-600 text-center mb-8">Décrivez votre projet et nous vous mettrons en relation avec les meilleurs professionnels</p>
+
+        {{ form_start(form) }}
+            <div class="mb-6">
+                {{ form_label(form.specialty, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(form.specialty) }}
+                {{ form_errors(form.specialty) }}
+            </div>
+
+            <div class="mb-6">
+                {{ form_label(form.description, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                {{ form_widget(form.description) }}
+                {{ form_errors(form.description) }}
+                <p class="text-sm text-gray-500 mt-1">Décrivez précisément vos besoins pour des devis plus pertinents</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    {{ form_label(form.zipCode, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(form.zipCode) }}
+                    {{ form_errors(form.zipCode) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.city, null, {'label_attr': {'class': 'block text-gray-700 font-semibold mb-2'}}) }}
+                    {{ form_widget(form.city) }}
+                    {{ form_errors(form.city) }}
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold text-lg">
+                <i class="fas fa-paper-plane mr-2"></i>Envoyer ma demande
+            </button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trouvez votre professionnel - HabitatPresto{% endblock %}
+
+{% block body %}
+<div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-20 text-center">
+        <h1 class="text-5xl font-bold mb-6">Trouvez le professionnel idéal pour vos travaux</h1>
+        <p class="text-xl mb-8">Comparez les devis et choisissez le meilleur artisan près de chez vous</p>
+        <a href="{{ path('app_quote_new') }}" class="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 shadow-lg">
+            Demander un devis gratuit
+        </a>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Nos spécialités</h2>
+    
+    <div class="grid md:grid-cols-3 gap-6">
+        {% for specialty in specialties %}
+            <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition">
+                <div class="text-4xl mb-4">
+                    {% if 'plomb' in specialty.slug %}<i class="fas fa-wrench text-blue-600"></i>
+                    {% elseif 'electri' in specialty.slug %}<i class="fas fa-bolt text-yellow-500"></i>
+                    {% elseif 'pein' in specialty.slug %}<i class="fas fa-paint-roller text-green-600"></i>
+                    {% elseif 'menuiserie' in specialty.slug %}<i class="fas fa-hammer text-orange-600"></i>
+                    {% elseif 'maconn' in specialty.slug %}<i class="fas fa-hard-hat text-red-600"></i>
+                    {% else %}<i class="fas fa-tools text-gray-600"></i>
+                    {% endif %}
+                </div>
+                <h3 class="text-xl font-semibold mb-2">{{ specialty.name }}</h3>
+                <a href="{{ path('app_quote_new') }}" class="text-blue-600 hover:text-blue-800 font-medium">
+                    Demander un devis →
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="bg-blue-50 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Comment ça marche ?</h2>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                <h3 class="text-xl font-semibold mb-2">Décrivez votre projet</h3>
+                <p class="text-gray-600">Remplissez notre formulaire en quelques clics</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                <h3 class="text-xl font-semibold mb-2">Recevez des devis</h3>
+                <p class="text-gray-600">Nous vous mettons en relation avec les meilleurs professionnels</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                <h3 class="text-xl font-semibold mb-2">Choisissez et évaluez</h3>
+                <p class="text-gray-600">Sélectionnez votre professionnel et laissez un avis</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

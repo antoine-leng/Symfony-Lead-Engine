@@ -1,0 +1,184 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil - {{ professional.companyName }}{% endblock %}
+
+{% block body %}
+<div class="max-w-5xl mx-auto px-4 py-12">
+    <div class="mb-8">
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Mon profil professionnel</h1>
+                <p class="text-gray-600">{{ professional.companyName }}</p>
+            </div>
+            <a href="{{ path('app_pro_profile_edit') }}" 
+               class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold">
+                <i class="fas fa-edit mr-2"></i>Modifier mon profil
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-6">
+        <div class="grid md:grid-cols-2 gap-8">
+            {# Informations de base #}
+            <div>
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-building text-blue-600 mr-2"></i>
+                    Informations générales
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Nom de l'entreprise</p>
+                        <p class="font-semibold text-lg">{{ professional.companyName }}</p>
+                    </div>
+
+                    {% if professional.siret %}
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">SIRET</p>
+                            <p class="font-semibold">{{ professional.siret }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Responsable</p>
+                        <p class="font-semibold">{{ professional.user.name }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Email</p>
+                        <p class="font-semibold">{{ professional.user.email }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Téléphone</p>
+                        <p class="font-semibold">{{ professional.user.phone }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {# Localisation #}
+            <div>
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>
+                    Localisation
+                </h2>
+                
+                <div class="space-y-4">
+                    {% if professional.address %}
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Adresse</p>
+                            <p class="font-semibold">{{ professional.address }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Code postal et ville</p>
+                        <p class="font-semibold">{{ professional.zipCode }} {{ professional.city }}</p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Solde de crédits</p>
+                        <p class="font-semibold text-2xl text-blue-600">
+                            {{ professional.credits }} crédits
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if professional.description %}
+            <div class="mt-8 pt-8 border-t">
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <i class="fas fa-align-left text-blue-600 mr-2"></i>
+                    Description
+                </h2>
+                <p class="text-gray-700 leading-relaxed">{{ professional.description }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {# Spécialités et zones #}
+    <div class="grid md:grid-cols-2 gap-6">
+        {# Spécialités #}
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-tools text-blue-600 mr-2"></i>
+                Spécialités
+            </h2>
+            
+            {% if professional.specialties|length > 0 %}
+                <div class="flex flex-wrap gap-2">
+                    {% for specialty in professional.specialties %}
+                        <span class="bg-blue-100 text-blue-800 font-semibold px-4 py-2 rounded-full">
+                            {{ specialty.name }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-gray-500 italic">Aucune spécialité définie</p>
+            {% endif %}
+
+            <div class="mt-4 pt-4 border-t">
+                <a href="{{ path('app_pro_profile_edit') }}" 
+                   class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                    <i class="fas fa-edit mr-1"></i>Modifier mes spécialités
+                </a>
+            </div>
+        </div>
+
+        {# Zones d'intervention #}
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fas fa-map text-blue-600 mr-2"></i>
+                Zones d'intervention
+            </h2>
+            
+            {% if professional.serviceZipCodes|length > 0 %}
+                <div class="max-h-48 overflow-y-auto">
+                    <div class="flex flex-wrap gap-2">
+                        {% for zipCode in professional.serviceZipCodes %}
+                            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded">
+                                {{ zipCode }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mt-3">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    {{ professional.serviceZipCodes|length }} code{{ professional.serviceZipCodes|length > 1 ? 's' : '' }} postal{{ professional.serviceZipCodes|length > 1 ? 'ux' : '' }}
+                </p>
+            {% else %}
+                <p class="text-gray-500 italic">Aucune zone définie</p>
+            {% endif %}
+
+            <div class="mt-4 pt-4 border-t">
+                <a href="{{ path('app_pro_profile_edit') }}" 
+                   class="text-blue-600 hover:text-blue-800 font-semibold text-sm">
+                    <i class="fas fa-edit mr-1"></i>Modifier mes zones
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {# Statistiques #}
+    <div class="mt-6 bg-blue-50 border border-blue-200 p-6 rounded-lg">
+        <h3 class="font-bold text-lg mb-3">
+            <i class="fas fa-chart-line text-blue-600 mr-2"></i>Statistiques
+        </h3>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div>
+                <p class="text-gray-600 text-sm">Note moyenne</p>
+                <p class="text-2xl font-bold text-blue-600">{{ professional.averageRating }} / 5</p>
+            </div>
+            <div>
+                <p class="text-gray-600 text-sm">Nombre d'avis</p>
+                <p class="text-2xl font-bold text-blue-600">{{ professional.reviewCount }}</p>
+            </div>
+            <div>
+                <p class="text-gray-600 text-sm">Crédits disponibles</p>
+                <p class="text-2xl font-bold text-blue-600">{{ professional.credits }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HabitatPresto{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles personnalisés pour les formulaires HabitatPresto */
+
+        /* Styles de base pour tous les inputs, select et textarea */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="url"],
+        input[type="search"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: #ffffff;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        /* Focus state */
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        input[type="url"]:focus,
+        input[type="search"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Hover state */
+        input[type="text"]:hover:not(:focus),
+        input[type="email"]:hover:not(:focus),
+        input[type="password"]:hover:not(:focus),
+        input[type="tel"]:hover:not(:focus),
+        input[type="number"]:hover:not(:focus),
+        input[type="url"]:hover:not(:focus),
+        input[type="search"]:hover:not(:focus),
+        input[type="date"]:hover:not(:focus),
+        input[type="time"]:hover:not(:focus),
+        select:hover:not(:focus),
+        textarea:hover:not(:focus) {
+            border-color: #9ca3af;
+        }
+
+        /* Disabled state */
+        input:disabled,
+        select:disabled,
+        textarea:disabled {
+            background-color: #f3f4f6;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        /* Styles pour les checkboxes et radio buttons */
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            appearance: none;
+            background-color: #ffffff;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"] {
+            border-radius: 50%;
+        }
+
+        /* Checkbox checked state */
+        input[type="checkbox"]:checked {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        /* Radio checked state */
+        input[type="radio"]:checked {
+            border-color: #3b82f6;
+            border-width: 5px;
+        }
+
+        /* Focus state pour checkboxes et radios */
+        input[type="checkbox"]:focus,
+        input[type="radio"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Hover state */
+        input[type="checkbox"]:hover:not(:disabled),
+        input[type="radio"]:hover:not(:disabled) {
+            border-color: #3b82f6;
+        }
+
+        /* Labels pour checkboxes et radios */
+        label {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Style pour les erreurs de formulaire */
+        .form-error,
+        .invalid-feedback {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        /* Inputs avec erreur */
+        input.is-invalid,
+        select.is-invalid,
+        textarea.is-invalid {
+            border-color: #ef4444;
+        }
+
+        input.is-invalid:focus,
+        select.is-invalid:focus,
+        textarea.is-invalid:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        /* Amélioration de la lisibilité des placeholders */
+        input::placeholder,
+        textarea::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+        }
+
+        /* Responsive : ajustement pour mobile */
+        @media (max-width: 640px) {
+            input[type="text"],
+            input[type="email"],
+            input[type="password"],
+            input[type="tel"],
+            input[type="number"],
+            input[type="url"],
+            input[type="search"],
+            input[type="date"],
+            input[type="time"],
+            select,
+            textarea {
+                font-size: 16px;
+            }
+        }
+
+        /* Style pour les boutons de soumission */
+        button[type="submit"],
+        input[type="submit"] {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button[type="submit"]:hover:not(:disabled),
+        input[type="submit"]:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        button:disabled,
+        input[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="bg-gray-50 h-full flex flex-col">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="{{ is_granted('ROLE_PRO') ? path('app_pro_home') : path('app_home') }}" class="flex items-center space-x-2">
+                        <i class="fas fa-home text-blue-600 text-2xl"></i>
+                        <span class="font-bold text-xl text-gray-800">HabitatPresto</span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    {% if not is_granted('ROLE_PRO') %}
+                        {# Lien "Professionnels" visible uniquement pour les particuliers et non connectés #}
+                        <a href="{{ path('app_professionals') }}" class="text-gray-700 hover:text-blue-600">Professionnels</a>
+                    {% endif %}
+                    
+                    {% if app.user %}
+                        {% if is_granted('ROLE_PRO') %}
+                            <a href="{{ path('app_pro_marketplace') }}" class="text-gray-700 hover:text-blue-600">
+                                <i class="fas fa-store mr-1"></i>Marketplace
+                            </a>
+                            <a href="{{ path('app_pro_leads') }}" class="text-gray-700 hover:text-blue-600">
+                                <i class="fas fa-shopping-bag mr-1"></i>Mes Leads
+                            </a>
+                            <a href="{{ path('app_pro_dashboard') }}" class="text-gray-700 hover:text-blue-600">
+                                <i class="fas fa-chart-line mr-1"></i>Dashboard
+                            </a>
+                            <a href="{{ path('app_pro_profile') }}" class="text-gray-700 hover:text-blue-600">
+                                <i class="fas fa-user-circle mr-1"></i>Mon profil
+                            </a>
+                            {% if app.user.professional %}
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                                    {{ app.user.professional.credits }} crédits
+                                </span>
+                            {% endif %}
+                        {% else %}
+                            <a href="{{ path('app_quote_new') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                Demander un devis
+                            </a>
+                        {% endif %}
+                        <span class="text-gray-600">{{ app.user.name }}</span>
+                        <a href="{{ path('app_logout') }}" class="text-red-600 hover:text-red-700">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    {% else %}
+                        <a href="{{ path('app_login') }}" class="text-gray-700 hover:text-blue-600">Connexion</a>
+                        <a href="{{ path('app_register') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                            Inscription
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    {% for label, messages in app.flashes %}
+        <div class="max-w-7xl mx-auto px-4 mt-4">
+            {% for message in messages %}
+                <div class="bg-{{ label == 'success' ? 'green' : (label == 'error' ? 'red' : 'yellow') }}-100 border border-{{ label == 'success' ? 'green' : (label == 'error' ? 'red' : 'yellow') }}-400 text-{{ label == 'success' ? 'green' : (label == 'error' ? 'red' : 'yellow') }}-700 px-4 py-3 rounded relative" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <main class="flex-grow">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2025 Leng Antoine</p>
+            <p class="text-sm text-gray-400 mt-2">plateforme de mise en relation avec Symfony</p>
+        </div>
+    </footer>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>
